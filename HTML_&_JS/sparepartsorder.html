@@ -1,0 +1,73 @@
+{%load static%}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Order</title>
+    <link rel="stylesheet" href="{%static 'sparepartsorder.css'%}" />
+    <link rel="stylesheet" href="{%static 'spareparts.css'%}" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <style>
+      body {
+        background-image: url("{%static 'images/spfinder.jpg' %}");
+        background-size: cover;
+        background-repeat: no-repeat;
+      }
+    </style>
+    <h1 align="center" style="color: white">Spare Parts ordering</h1>
+    <div class="formcontainer">
+      <form action="/ordersuccess/" method="get">
+        <h2>{{actualpartname}}</h2>
+        <img src="{{partnameimgurl}}" alt="Image" id="img1" />
+        <br />
+
+        <label> Quantity:</label>
+        <select name="quantity" id="quantity">
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+        </select>
+
+        <p>Price: {{partprice}}/-</p>
+
+        <input type="hidden" name="partname" value="{{actualpartname}}" />
+        <input type="hidden" name="partprice" value="{{partprice}}" />
+
+        <input type="submit" value="Order" id="butt" onclick="disabling()" />
+      </form>
+      <script>
+        function disabling() {
+          var buttonelement = document.getElementById("butt");
+          buttonelement.style.pointerEvents = "none";
+          buttonelement.style.opacity = 0.5;
+        }
+      </script>
+    </div>
+  </body>
+</html>

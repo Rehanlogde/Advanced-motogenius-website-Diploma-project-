@@ -1,0 +1,397 @@
+{%load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="{%static 'homepage.css' %}" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <title>RECOB</title>
+  </head>
+
+  <body>
+    <header>
+      <h1 align="center" id="brandname">RECOB</h1>
+      <div id="headerbuttons">
+        <a href="/registration"><button>Register</button></a>
+        <a href="/login"><button>Login</button></a>
+      </div>
+    </header>
+
+    <div id="videocontainer">
+      <video
+        src="{%static 'videos\bmwvid.mp4' %}"
+        autoplay
+        loop
+        muted
+        playsinline
+        id="actualvid"
+      ></video>
+      <div id="someinfo">
+        <h2>We believe combustion over battery</h2>
+
+        <button
+          onclick="agreed()"
+          id="someinfobutton"
+          style="display: flex; justify-content: center; align-items: center"
+        >
+          Agree ?
+          <div id="agreed"></div>
+        </button>
+      </div>
+    </div>
+
+    <div id="actualbody"></div>
+
+    <h1 align="center" id="recobworld">RECOB world</h1>
+
+    <div id="car1container">
+      <div id="detailscar1">
+        <h2 align="center" id="fontsized">{{vehicle1name}}</h2>
+        <br />
+        <p>{{vehicle1description}}</p>
+        <div class="buttoncontainer">
+          <a href="/cardetailspage/?carname=m5"
+            ><button id="but">Book now</button></a
+          >
+          <button id="but">Book a test ride</button>
+        </div>
+      </div>
+      <div id="imageholderforcar1container">
+        <img src="{%static 'images\bmwm5.webp'%}" alt="" id="car1img" />
+      </div>
+    </div>
+    <div id="car2container">
+      <div id="imageholderforcar2container">
+        <img src="{%static 'images\adventure 390.jpeg'%}" alt="" id="car2img" />
+      </div>
+      <div id="detailscar2">
+        <h2 align="center" id="fontsized">{{vehicle2name}}</h2>
+        <br />
+        <p style="text-align: left">{{vehicle2description}}</p>
+        <div class="buttoncontainer">
+          <a href="/cardetailspage/?carname=rcgp">
+            <button id="but">Book now</button>
+          </a>
+          <button id="but">Book a test ride</button>
+        </div>
+      </div>
+    </div>
+    <div id="middlecontaineroflittleshowroom">
+      <h1 align="center" style="font-size: 40px">Technologies we use</h1>
+      <div id="actualsubelements">
+        <div id="middlesub">
+          <img
+            src="{%static 'images\bmw m2.jpg'%}"
+            alt=""
+            id="img1ofsubelement"
+          />
+          <div id="subelement1text">Hybrid technology</div>
+        </div>
+        <div id="middlesub">
+          <img
+            src="{%static 'images\paganireal.jpg'%}"
+            alt=""
+            id="img2ofsubelement"
+          />
+          <div id="subelement2text">More sustanable</div>
+        </div>
+        <div id="middlesub">
+          <img
+            src="{%static 'images\koenigsegnis.jpg'%}"
+            alt=""
+            id="img3ofsubelement"
+          />
+          <div id="subelement3text">ADAS system</div>
+        </div>
+      </div>
+    </div>
+    <div id="car3container">
+      <div id="detailscar3">
+        <h2 align="center" id="fontsized">{{vehicle3name}}</h2>
+        <br />
+        <p style="text-align: left">{{vehicle3description}}</p>
+        <div class="buttoncontainer">
+          <a href="/cardetailspage/?carname=avendator"
+            ><button id="but">Book now</button></a
+          >
+          <button id="but">Book a test ride</button>
+        </div>
+      </div>
+      <div id="imageholderforcar3container">
+        <img
+          src="{%static 'images\Lamborghini avendator.webp'%}"
+          alt=""
+          id="car3img"
+        />
+      </div>
+    </div>
+
+    <div id="car4container">
+      <div id="imageholderforcar4container">
+        <img src="{%static 'images\zx10r.png'%}" alt="" id="car4img" />
+      </div>
+      <div id="detailscar4">
+        <h2 align="center" id="fontsized">{{vehicle4name}}</h2>
+        <br />
+        <p style="text-align: left">{{vehicle4description}}</p>
+        <div class="buttoncontainer">
+          <a href="/cardetailspage/?carname=zx10r">
+            <button id="but">Book now</button>
+          </a>
+          <button id="but">Book a test ride</button>
+        </div>
+      </div>
+    </div>
+    <div class="centeredbutton">
+      <a href="/showroom"
+        ><button id="showingallcarsbutton">See all cars & bikes</button></a
+      >
+    </div>
+    <div id="middlecontainer">
+      <img
+        src="{%static 'images\audi.webp'%}"
+        alt=""
+        id="imginmiddlecontainer"
+      />
+      <div id="textinsidemiddlecontainer">
+        <h2 style="margin-bottom: -10px">A car that is more sustainable</h2>
+        <br /><br />
+        <p>
+          Sustainability in the automotive industry focuses on reducing the
+          environmental impact of vehicles throughout their lifecycle. This
+          involves not only designing fuel-efficient or electric vehicles but
+          also using eco-friendly materials, minimizing emissions during
+          manufacturing, and improving recyclability. Innovations like hybrid
+          engines, regenerative braking, and the shift toward electric mobility
+          are crucial steps in this direction.
+        </p>
+        <div class="centeredcontaianer">
+          <button id="middlecontainerbutton">Future of Recob</button>
+        </div>
+      </div>
+    </div>
+
+    <h1 align="center" style="margin-top: 100px; font-size: 50px">
+      Discover more
+    </h1>
+    <div id="discover">
+      <div id="discoverelement1">
+        <img
+          src="{%static 'images\bmwlogo.png' %}"
+          alt=""
+          id="discoverelement1img"
+        />
+        <a href="/showroom#bmw-cars">
+          <button id="discoverelement1butt1">View all cars</button>
+        </a>
+        <a href="/cardetailspage/?carname=m5">
+          <button id="discoverelement1butt2">Most powerful car</button>
+        </a>
+      </div>
+      <div id="discoverelement2">
+        <img
+          src="{%static 'images\ktmlogo1.jpg' %}"
+          alt=""
+          id="discoverelement2img"
+        />
+        <a href="showroom#ktm-bikes">
+          <button id="discoverelement1butt1">View all bikes</button>
+        </a>
+        <a href="/cardetailspage/?carname=1390">
+          <button id="discoverelement1butt2">Most powerful bike</button>
+        </a>
+      </div>
+      <div id="discoverelement3">
+        <img
+          src="{%static 'images\porschelogo.png' %}"
+          alt=""
+          id="discoverelement3img"
+        />
+        <a href="showroom#porsche-cars">
+          <button id="discoverelement1butt1">View all cars</button>
+        </a>
+        <a href="/cardetailspage/?carname=911">
+          <button id="discoverelement1butt2">Most powerful car</button>
+        </a>
+      </div>
+    </div>
+    <footer>
+      <div id="headingoffooter">
+        <img
+          src="{%static 'images\indianflag.svg'%}"
+          alt="image cannot be displayed"
+          id="indianflag"
+        />
+        <h2 align="center" style="font-size: 35px">Indian brand</h2>
+      </div>
+      <div id="footerelements">
+        <div id="services">
+          <h2 style="font-size: 30px">Services :</h2>
+          Own customization <br />
+          AI for maintainance<br />
+          Spare parts finder <br />
+          Manuals <br />
+          Safety
+        </div>
+        <div id="footerlocations">
+          <h2 style="font-size: 30px">Locations :</h2>
+          Germany <br />
+          Australia <br />
+          India <br />
+          Italy
+        </div>
+        <div id="connectus">
+          <h2 style="font-size: 30px">Connect us :</h2>
+          <a
+            href="https://www.instagram.com"
+            style="text-decoration: none; color: white"
+            >Instagram</a
+          >
+          <br />
+          <a
+            href="https://www.facebook.com"
+            style="text-decoration: none; color: white"
+            >Facebook</a
+          ><br />
+          <a
+            href="https://www.youtube.com"
+            style="text-decoration: none; color: white"
+            >Youtube</a
+          >
+        </div>
+      </div>
+    </footer>
+  </body>
+  <script
+    src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"
+    integrity="sha512-NcZdtrT77bJr4STcmsGAESr06BYGE8woZdSdEgqnpyqac7sugNO+Tr4bGwGF3MsnEkGKhU2KL2xh6Ec+BqsaHA=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  ></script>
+  <script
+    src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"
+    integrity="sha512-P2IDYZfqSwjcSjX0BKeNhwRUH8zRPGlgcWl5n6gBLzdi4Y5/0O4zaXrtO4K9TZK6Hn1BenYpKowuCavNandERg=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  ></script>
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.from("header", {
+      opacity: 0,
+      duration: 1,
+    });
+    gsap.from("#someinfo", {
+      y: -100,
+      delay: 0.5,
+      opacity: 0,
+    });
+    gsap.from("#recobworld", {
+      opacity: 0,
+      y: -100,
+      delay: 0.5,
+      duration: 0.5,
+      scrollTrigger: {
+        trigger: "#recobworld",
+      },
+    });
+    gsap.from("#car1container", {
+      opacity: 0,
+      delay: 0.2,
+      y: -200,
+      duration: 1,
+      scrollTrigger: "#car1container",
+    });
+    gsap.from("#car2container", {
+      opacity: 0,
+      delay: 0.2,
+      duration: 1,
+      y: -200,
+      scrollTrigger: "#car2container",
+    });
+    gsap.from("#middlecontaineroflittleshowroom", {
+      opacity: 0,
+      duration: 1,
+      delay: 0.2,
+      x: -1000,
+      scrollTrigger: "#middlecontaineroflittleshowroom",
+    });
+    gsap.from("#middlesub", {
+      x: -100,
+      y: -50,
+      duration: 1,
+      delay: 0.5,
+      scrollTrigger: "#middlecontaineroflittleshowroom",
+    });
+    gsap.from("#car3container", {
+      opacity: 0,
+      delay: 0.2,
+      duration: 1,
+      y: -200,
+      scrollTrigger: "#car3container",
+    });
+    gsap.from("#car4container", {
+      opacity: 0,
+      delay: 0.2,
+      duration: 1,
+      y: -200,
+      scrollTrigger: "#car4container",
+    });
+    gsap.from("#middlecontainer", {
+      y: -100,
+      x: -1000,
+      scrollTrigger: "#middlecontainer",
+    });
+    gsap.from("#discoverelement1", {
+      opacity: 0,
+      y: -100,
+      scrollTrigger: "#discoverelement1",
+    });
+    gsap.from("#discoverelement2", {
+      opacity: 0,
+      y: -100,
+      delay: 0.2,
+      scrollTrigger: "#discoverelement1",
+    });
+    gsap.from("#discoverelement3", {
+      opacity: 0,
+      y: -100,
+      delay: 0.4,
+      scrollTrigger: "#discoverelement1",
+    });
+    gsap.from("footer", {
+      opacity: 0,
+      scrollTrigger: "footer",
+    });
+  </script>
+  <script>
+    function agreed() {
+      var agreeelement = document.getElementById("agreed");
+      agreeelement.innerHTML = "✅";
+      agreeelement.style.marginLeft = "5px";
+    }
+  </script>
+</html>

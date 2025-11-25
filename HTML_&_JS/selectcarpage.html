@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Select Your Car</title>
+    <link rel="stylesheet" href="{% static 'selectcar.css' %}" />
+  </head>
+  <body>
+    <h1>SELECT YOUR CAR</h1>
+
+    <div class="boxcontainer">
+      <div class="box">
+        <!-- Submit straight to the customization endpoint with GET -->
+        <form method="get" action="/customization/">
+          {% if cars and cars|length > 0 %} {% for car in cars %}
+          <label>
+            <!-- IMPORTANT: name must be urlcarname, value is the DB urlcarname -->
+            <input
+              type="radio"
+              name="urlcarname"
+              class="single"
+              value="{{ car.urlcarname }}"
+              required
+            />
+            {{ car.label }}
+          </label>
+          <br />
+          {% endfor %} {% else %}
+          <p>No vehicles found for your account.</p>
+          {% endif %}
+
+          <button type="submit" class="submit-btn">SUBMIT</button>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      // (Optional) Keep only one selected if you ever switch back to checkboxes
+      const radios = document.querySelectorAll(".single");
+      radios.forEach((r) => {
+        r.addEventListener("change", () => {
+          // radios already enforce single selection; no extra logic needed
+        });
+      });
+    </script>
+  </body>
+</html>

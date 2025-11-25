@@ -1,0 +1,160 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registration Form</title>
+    <link rel="stylesheet" href="{% static 'loginpage.css' %}" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
+  </head>
+
+  <style>
+    body {
+      background: url("{% static 'images/loginpagebgcarimg.jpg' %}") no-repeat
+        center center/cover;
+      height: 100%;
+      margin-top: 10vh;
+    }
+    .error-message {
+      color: red;
+      font-size: 14px;
+      margin-top: 5px;
+      display: none;
+    }
+  </style>
+
+  <body>
+    <div class="formcontainer">
+      <div class="wrapper">
+        <div class="title"><span>Signup Form</span></div>
+        <form
+          id="signupForm"
+          action="/registrationacknowledgement"
+          method="post"
+        >
+          {%csrf_token%}
+          <div class="row">
+            <i class="fas fa-user"></i>
+            <input
+              type="text"
+              name="userfullname"
+              placeholder="Full Name"
+              required
+            />
+          </div>
+          <div class="row">
+            <i class="fas fa-user"></i>
+            <input type="tel" name="userage" placeholder="Age" required />
+          </div>
+          <div class="row">
+            <i class="fas fa-envelope"></i>
+            <input
+              type="email"
+              id="useremail"
+              name="useremail"
+              placeholder="Email"
+              required
+            />
+          </div>
+          <div id="emailError" class="error-message">Invalid email address</div>
+
+          <div class="row">
+            <i class="fas fa-phone"></i>
+            <input
+              type="tel"
+              name="userphonenumber"
+              placeholder="Phone Number"
+              required
+            />
+          </div>
+          <div class="row">
+            <i class="fas fa-user"></i>
+            <input
+              type="text"
+              name="username"
+              placeholder="Create username"
+              required
+            />
+          </div>
+          <div class="row">
+            <i class="fas fa-lock"></i>
+            <input
+              type="password"
+              name="userpassword"
+              placeholder="Create Password"
+              required
+            />
+          </div>
+          <div class="row button">
+            <input
+              type="submit"
+              value="Sign Up"
+              id="butt"
+              onclick="disabling()"
+            />
+          </div>
+          <div class="signup-link">
+            Already a member? <a href="/login">Login here</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </body>
+
+  <script
+    src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"
+    crossorigin="anonymous"
+  ></script>
+  <script
+    src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"
+    crossorigin="anonymous"
+  ></script>
+
+  <script>
+    // GSAP Animation
+    gsap.from(".wrapper", {
+      y: -200,
+      boxShadow: "0px 10px 20px 20px black",
+      duration: 0.5,
+    });
+
+    // Email Validation
+    document
+      .getElementById("signupForm")
+      .addEventListener("submit", function (event) {
+        const emailInput = document.getElementById("useremail").value;
+        const errorDiv = document.getElementById("emailError");
+
+        // Allowed domains
+        const allowedDomains = [
+          "@gmail.com",
+          "@yahoo.com",
+          "@outlook.com",
+          "@hotmail.com",
+        ];
+
+        // Check if email ends with allowed domains
+        const isValid = allowedDomains.some((domain) =>
+          emailInput.endsWith(domain)
+        );
+
+        if (!isValid) {
+          event.preventDefault(); // Stop form submission
+          errorDiv.style.display = "block"; // Show error
+        } else {
+          errorDiv.style.display = "none"; // Hide error
+        }
+      });
+  </script>
+  <script>
+    function disabling() {
+      var element = document.getElementById("butt");
+      element.style.pointerEvents = "none";
+      element.style.opacity = 0.5;
+    }
+  </script>
+</html>

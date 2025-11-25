@@ -1,0 +1,135 @@
+{%load static%}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Users Vehicle Delivery</title>
+    <link rel="stylesheet" href="{%static 'usersdeliveryhandlingpage.css'%}" />
+    <!-- Font Awesome CDN for icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <style>
+    body {
+      background-color: white;
+    }
+  </style>
+  <body>
+    <div class="formcontainer2">
+      <div class="wrapper">
+        <div class="title"><span>User Delivery Entry Form</span></div>
+        <form action="/userorderbhandlingconfirmation" method="POST">
+          {%csrf_token%}
+          <div class="row">
+            <input type="text" name="userid" placeholder="user id" required />
+            <input
+              type="text"
+              name="update"
+              placeholder="write the latest update"
+            />
+          </div>
+          <br />
+          <div class="row button">
+            <input type="submit" value="submit" />
+          </div>
+        </form>
+      </div>
+    </div>
+    <div class="pendingbookinginfo">
+      <h2 align="center">Pending user details</h2>
+      <br />
+      <table>
+        <tr>
+          <th>Order id</th>
+          <th>Username</th>
+          <th>Part Name</th>
+          <th>Part Price</th>
+          <th>Quantity</th>
+          <th>Date Of Booking</th>
+          <th>Delivery status</th>
+        </tr>
+        {%for pendingbookings in pendinguserdetails %}
+        <tr>
+          <th>{{pendingbookings.orderid}}</th>
+          <th>{{pendingbookings.username}}</th>
+          <th>{{pendingbookings.ordername}}</th>
+          <th>{{pendingbookings.orderprice}}</th>
+          <th>{{pendingbookings.quantity}}</th>
+          <th>{{pendingbookings.dateofbooking}}</th>
+          <th>{{pendingbookings.delivery_status}}</th>
+        </tr>
+        {% endfor%}
+      </table>
+    </div>
+
+    <div class="pendingbookinginfo">
+      <h2 align="center">Delivered user details</h2>
+      <br />
+      <table>
+        <tr>
+          <th>Order id</th>
+          <th>Username</th>
+          <th>Part Name</th>
+          <th>Part Price</th>
+          <th>Quantity</th>
+          <th>Date Of Booking</th>
+          <th>Delivery status</th>
+        </tr>
+        {%for deliveredusers in userwithstatusdetails %}
+        <tr>
+          <th>{{deliveredusers.orderid}}</th>
+          <th>{{deliveredusers.username}}</th>
+          <th>{{deliveredusers.ordername}}</th>
+          <th>{{deliveredusers.orderprice}}</th>
+          <th>{{deliveredusers.quantity}}</th>
+          <th>{{deliveredusers.dateofbooking}}</th>
+          <th>{{deliveredusers.delverystatus}}</th>
+        </tr>
+        {% endfor%}
+      </table>
+    </div>
+  </body>
+  <script
+    src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"
+    integrity="sha512-NcZdtrT77bJr4STcmsGAESr06BYGE8woZdSdEgqnpyqac7sugNO+Tr4bGwGF3MsnEkGKhU2KL2xh6Ec+BqsaHA=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  ></script>
+  <script
+    src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"
+    integrity="sha512-P2IDYZfqSwjcSjX0BKeNhwRUH8zRPGlgcWl5n6gBLzdi4Y5/0O4zaXrtO4K9TZK6Hn1BenYpKowuCavNandERg=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  ></script>
+
+  <script>
+    gsap.from(".wrapper", {
+      y: -1000,
+      boxShadow: "0px 10px 20px 20px black",
+      duration: 0.5,
+    });
+  </script>
+</html>

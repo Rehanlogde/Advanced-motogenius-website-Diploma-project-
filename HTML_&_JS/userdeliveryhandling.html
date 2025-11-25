@@ -1,0 +1,131 @@
+{%load static%}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Users Vehicle Delivery</title>
+    <link rel="stylesheet" href="{%static 'usersdeliveryhandlingpage.css'%}" />
+    <!-- Font Awesome CDN for icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <style>
+    body {
+      background: url("{%static 'images\loginpagebgcarimg.jpg'%}") no-repeat
+        center center/cover;
+    }
+  </style>
+  <body>
+    <div class="pendingbookinginfo">
+      <h2 align="center">Pending user details</h2>
+      <br />
+      <table>
+        <tr>
+          <th>Username</th>
+          <th>Email id</th>
+          <th>Phone number</th>
+          <th>Car booked</th>
+          <th>Date of booking</th>
+          <th>Is_delivered</th>
+        </tr>
+        {%for pendingbookings in allpendingusers %}
+        <tr>
+          <th>{{pendingbookings.username}}</th>
+          <th>{{pendingbookings.useremail}}</th>
+          <th>{{pendingbookings.userphonenumber}}</th>
+          <th>{{pendingbookings.carname}}</th>
+          <th>{{pendingbookings.bookingdate}}</th>
+          <th>{{pendingbookings.delivered}}</th>
+        </tr>
+        {% endfor%}
+      </table>
+    </div>
+    <div class="formcontainer2">
+      <div class="wrapper">
+        <div class="title"><span>User Delivery Entry Form</span></div>
+        <form action="/userdeliveryconfirmation" method="POST">
+          {%csrf_token%}
+          <div class="row">
+            <i class="fas fa-user"></i>
+            <input
+              type="text"
+              name="username"
+              placeholder="username"
+              required
+            />
+          </div>
+          <div class="row button">
+            <input type="submit" value="submit" />
+          </div>
+        </form>
+      </div>
+    </div>
+    <div class="pendingbookinginfo">
+      <h2 align="center">Delivered user details</h2>
+      <br />
+      <table>
+        <tr>
+          <th>Username</th>
+          <th>Email id</th>
+          <th>Phone number</th>
+          <th>Car booked</th>
+          <th>Date of booking</th>
+          <th>Is_delivered</th>
+        </tr>
+        {%for deliveredusers in alldeliveredusers %}
+        <tr>
+          <th>{{deliveredusers.username}}</th>
+          <th>{{deliveredusers.useremail}}</th>
+          <th>{{deliveredusers.userphonenumber}}</th>
+          <th>{{deliveredusers.carname}}</th>
+          <th>{{deliveredusers.bookingdate}}</th>
+          <th>{{deliveredusers.delivered}}</th>
+        </tr>
+        {% endfor%}
+      </table>
+    </div>
+  </body>
+  <script
+    src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"
+    integrity="sha512-NcZdtrT77bJr4STcmsGAESr06BYGE8woZdSdEgqnpyqac7sugNO+Tr4bGwGF3MsnEkGKhU2KL2xh6Ec+BqsaHA=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  ></script>
+  <script
+    src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"
+    integrity="sha512-P2IDYZfqSwjcSjX0BKeNhwRUH8zRPGlgcWl5n6gBLzdi4Y5/0O4zaXrtO4K9TZK6Hn1BenYpKowuCavNandERg=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  ></script>
+
+  <script>
+    gsap.from(".wrapper", {
+      y: -1000,
+      boxShadow: "0px 10px 20px 20px black",
+      duration: 0.5,
+    });
+  </script>
+</html>
