@@ -1,0 +1,57 @@
+body {
+  color: black;
+  background-color: white;
+  overflow: auto;
+  font-family: "Orbitron", sans-serif;
+}
+.formcontainer {
+  display: flex;
+  justify-content: center;
+}
+h1 {
+  font-size: 60px;
+}
+form {
+  padding: 50px;
+  display: flex;
+  background-color: black;
+  width: 50%;
+  flex-direction: column;
+  align-items: center;
+  border: 2px solid black;
+  border-radius: 20px;
+  color: white;
+  font-size: 22px;
+}
+#quantity {
+  width: 100px;
+  text-align: center;
+  margin-top: 10px;
+  height: 50px;
+  border-radius: 10px;
+  font-size: 20px;
+}
+input[type="submit"] {
+  width: 50%;
+  height: 30px;
+  font-family: "Exo 2", sans-serif;
+  background-color: red;
+  font-size: 20px;
+  font-weight: bold;
+  border-radius: 10px;
+}
+#img1 {
+  width: 70%;
+  height: 70%;
+  border: 2px solid black;
+  border-radius: 20px;
+}
+@media screen and (max-width: 580px) {
+  #img1 {
+    width: 60%;
+    height: 60%;
+    border: 2px solid black;
+    font-size: 18px;
+    border-radius: 20px;
+  }
+}

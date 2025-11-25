@@ -1,0 +1,75 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background-image: url("https://res.cloudinary.com/yourmechanic/image/upload/dpr_auto,f_auto,q_auto/v1/article_images/Image1_How_to_costumize_a_Car_white_car_parked_at_night_with_underglow_lights_screens_in_trunk_lowered");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-color: rgba(255, 255, 255, 0.2);
+  background-blend-mode: lighten;
+  min-height: 100vh;
+}
+
+h1 {
+  color: black;
+  font-size: 70px;
+  font-weight: bold;
+  text-align: center;
+  margin-top: 40px;
+  margin-bottom: 20px;
+}
+
+.boxcontainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 150px); /* avoids pushing h1 off-screen */
+}
+
+.box {
+  background-color: rgba(240, 240, 240, 0.9);
+  width: 400px;
+  text-align: left;
+  padding: 30px;
+  border-radius: 30px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+}
+
+label {
+  display: block;
+  font-size: 20px;
+  color: #333;
+  margin: 10px 0;
+}
+
+input[type="radio"] {
+  width: 20px;
+  height: 20px;
+  margin-right: 10px;
+  cursor: pointer;
+}
+
+.submit-btn {
+  margin-top: 20px;
+  padding: 15px 40px;
+  font-size: 20px;
+  font-weight: bold;
+  color: white;
+  background-color: grey;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.submit-btn:hover {
+  background-color: black;
+  transform: scale(1.05);
+}
+
+.submit-btn:active {
+  background-color: black;
+  transform: scale(0.95);
+  transition: all 0.1s;
+}
